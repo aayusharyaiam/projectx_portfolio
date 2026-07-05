@@ -21,7 +21,7 @@ export default function Contact() {
     setSending(true)
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/sharmashutosh02@gmail.com', {
+      const response = await fetch('https://formsubmit.co/ajax/webtiqoservices@gmail.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -51,7 +51,7 @@ export default function Contact() {
     }
   }
 
-  const mailtoLink = `mailto:sharmashutosh02@gmail.com?subject=${encodeURIComponent(
+  const mailtoLink = `mailto:webtiqoservices@gmail.com?subject=${encodeURIComponent(
     'Contact: ' + (formData.name || '')
   )}&body=${encodeURIComponent(
     (formData.message || '') + "\n\nFrom: " + (formData.email || '')
@@ -178,8 +178,8 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="text-sm font-bold text-surface-300">Email</p>
-                      <a href="mailto:sharmashutosh02@gmail.com" className="text-sm text-surface-500 hover:text-primary transition-colors">
-                        sharmashutosh02@gmail.com
+                      <a href="mailto:webtiqoservices@gmail.com" className="text-sm text-surface-500 hover:text-primary transition-colors">
+                        webtiqoservices@gmail.com
                       </a>
                     </div>
                   </div>

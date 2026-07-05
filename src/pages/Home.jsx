@@ -60,7 +60,7 @@ export default function Home() {
               <div className="hero-fade inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 w-fit">
                 <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                 <span className="text-xs font-bold uppercase tracking-widest text-primary">
-                  Now accepting projects for 2025
+                  Now accepting projects for 2026
                 </span>
               </div>
 
@@ -220,7 +220,7 @@ export default function Home() {
                 Ready to build the future?
               </h2>
               <p className="text-xl text-surface-400 max-w-2xl leading-relaxed">
-                We're currently booking for 2025. Let's discuss how we can bring your next big idea to
+                We're currently booking for 2026. Let's discuss how we can bring your next big idea to
                 life with technical excellence.
               </p>
               <div className="flex flex-wrap gap-4 justify-center mt-4">

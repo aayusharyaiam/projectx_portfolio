@@ -8,8 +8,8 @@ export default function Footer() {
           {/* Brand */}
           <div className="flex flex-col gap-5">
             <Link to="/" className="flex items-center gap-3">
-              <img src="/full_DevStudio.png" alt="DevStudio Full Logo" className="h-12 md:h-[5.5rem] object-contain" />
-              <span className="text-xl font-bold text-white font-display">DevStudio</span>
+              <img src="/full_DevStudio.png" alt="WebTiqo Full Logo" className="h-12 md:h-[5.5rem] object-contain" />
+              <span className="text-xl font-bold text-white font-display">WebTiqo</span>
             </Link>
             <p className="text-surface-500 text-sm leading-relaxed">
               High-performance digital products for ambitious brands and startups. Built with precision and care.
@@ -50,7 +50,7 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-bold mb-6 font-display">Connect</h4>
             <ul className="flex flex-col gap-4 text-sm text-surface-500">
-              <li><a href="mailto:sharmashutosh02@gmail.com" className="hover:text-primary transition-colors">sharmashutosh02@gmail.com</a></li>
+              <li><a href="mailto:webtiqoservices@gmail.com" className="hover:text-primary transition-colors">webtiqoservices@gmail.com</a></li>
               <li><Link to="/contact" className="hover:text-primary transition-colors">Schedule a Call</Link></li>
               <li><a href="#" className="hover:text-primary transition-colors">Twitter (X)</a></li>
               <li><a href="#" className="hover:text-primary transition-colors">LinkedIn</a></li>
@@ -59,7 +59,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-surface-800/50 gap-4">
-          <p className="text-surface-600 text-sm">© 2025 DevStudio. All rights reserved.</p>
+          <p className="text-surface-600 text-sm">© 2026 WebTiqo. All rights reserved.</p>
           <div className="flex gap-8 text-sm text-surface-600">
             <a href="#" className="hover:text-surface-400 transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-surface-400 transition-colors">Terms of Service</a>

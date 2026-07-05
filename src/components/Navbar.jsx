@@ -33,9 +33,9 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3 group">
-          <img src="/text_DevStudio.png" alt="DevStudio Text Logo" className="h-10 object-contain" />
+          <img src="/text_DevStudio.png" alt="WebTiqo Text Logo" className="h-10 object-contain" />
           <span className="hidden sm:block text-xl font-bold tracking-tight text-white font-display">
-            DevStudio
+            WebTiqo
           </span>
         </Link>
 

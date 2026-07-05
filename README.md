@@ -1,8 +1,8 @@
-# DevStudio | Premium Digital Engineering Portfolio
+# WebTiqo | Premium Digital Engineering Portfolio
 
 A high-performance, animation-rich portfolio website built for a developer-led consulting studio. The project transforms a premium Stitch design system into a fully functional React application featuring GSAP scroll animations, glassmorphism UI components, and a custom dark theme aesthetic.
 
-![DevStudio Hero](./src/assets/projects/technika25.svg) *Note: Replace with actual screenshot*
+![WebTiqo Hero](./src/assets/projects/technika25.svg) *Note: Replace with actual screenshot*
 
 ## 🌟 Key Features
 
