@@ -6,26 +6,53 @@ import kenjalImg from '../assets/projects/kenjal.svg'
 import bitpAiml1Img from '../assets/projects/bitp_aiml_1.svg'
 import bitpAiml2Img from '../assets/projects/bitp_aiml_2.svg'
 import instabotImg from '../assets/projects/instabot.svg'
-import ieeeImg from '../assets/projects/ieee.svg'
+import ieeeImg from '../assets/projects/ieee-bitp.webp'
+import ivdcImg from '../assets/projects/ivdc-2027.webp'
+import aiimsImg from '../assets/projects/aiims-kalyani.webp'
+import technika27Img from '../assets/projects/technika-27.webp'
 
 export const projects = [
   {
-    id: 9,
-    title: 'IEEE SB BIT Patna',
-    subtitle: 'Official Frontend Repository',
-    description:
-      'The official frontend for the IEEE Student Branch at BIT Patna. Overhauled to deliver a production-grade, premium user experience featuring 1:1 Premium UI Replication of Lumina IEEE and Cybernetic Ether design systems.',
-    image: ieeeImg,
-    tags: ['React 18', 'Vite', 'Tailwind CSS', 'GSAP', 'React Router'],
+    id: 10,
+    title: 'AIIMS Kalyani',
+    subtitle: 'Elyssia 3.0 festival website',
+    description: 'The website for Elyssia 3.0, AIIMS Kalyani’s festival, with an event programme, gallery, and festival passes.',
+    image: aiimsImg,
+    tags: ['Next.js', 'React', 'TypeScript'],
+    category: 'Festival Website',
+    year: '2026',
+    frontendRepo: 'https://github.com/aayusharyaiam/AIIMS-Kalyani',
+  },
+  {
+    id: 11,
+    title: 'Technika 27',
+    subtitle: 'Technical festival platform',
+    description: 'The website for BIT Patna’s technical festival, with an interactive 3D experience, event listings, and registration.',
+    image: technika27Img,
+    tags: ['Next.js', 'Three.js', 'GSAP', 'Supabase'],
     category: 'Web Platform',
-    year: '2024',
-    link: 'https://github.com/aayusharyaiam/IEEE-web',
-    color: '#00629B',
-    stats: {
-      themes: 'Light/Dark',
-      layouts: '100% Resp.',
-      animations: 'GSAP',
-    },
+    frontendRepo: 'https://github.com/aayusharyaiam/Technika-27',
+  },
+  {
+    id: 9,
+    title: 'IEEE BITP',
+    subtitle: 'IEEE Student Branch at BIT Patna',
+    description: 'The IEEE Student Branch website for BIT Patna, featuring branch news, events, and the student team.',
+    image: ieeeImg,
+    tags: ['React', 'Vite', 'Tailwind CSS', 'GSAP'],
+    category: 'Web Platform',
+    frontendRepo: 'https://github.com/aayusharyaiam/IEEE-web',
+  },
+  {
+    id: 12,
+    title: 'IVDC 2027',
+    subtitle: 'International conference website',
+    description: 'The conference website for Intelligent Value Creation in a Digital Civilization at BIT Mesra’s Patna campus, with conference tracks, speakers, paper submissions, and registration. Built with Dr. Monika Singh and Dr. Ashish Dubey.',
+    image: ivdcImg,
+    tags: ['Call for Papers', 'Registration', 'Speaker Directory'],
+    category: 'Conference Platform',
+    year: '2027',
+    link: 'https://ivdc.bitmesra.ac.in/',
   },
   {
     id: 1,
@@ -38,8 +65,6 @@ export const projects = [
     category: 'Web Platform',
     year: '2025',
     link: 'https://technikna-2-k25.vercel.app/',
-    frontendRepo: 'https://github.com/aayusharyaiam/technikna_2K25',
-    backendRepo: 'https://github.com/ikrishagarwal/technika-server',
     color: '#7C5CFF',
     stats: {
       users: '5,000+',
@@ -76,8 +101,6 @@ export const projects = [
     category: 'Web Platform',
     year: '2025',
     link: 'https://prakrida.in/',
-    frontendRepo: 'https://github.com/ShiftainAhmad/Prakida_Demon',
-    backendRepo: 'https://github.com/ikrishagarwal/prakrida-backend',
     color: '#5CE1FF',
     stats: {
       participants: '4,200+',

@@ -1,107 +1,23 @@
-# DevStudio | Premium Digital Engineering Portfolio
+# EVENTRR Portfolio
 
-A high-performance, animation-rich portfolio website built for a developer-led consulting studio. The project transforms a premium Stitch design system into a fully functional React application featuring GSAP scroll animations, glassmorphism UI components, and a custom dark theme aesthetic.
+EVENTRR is an independent design and development studio. This React and Vite portfolio presents its projects, project partners, services, and team.
 
-![DevStudio Hero](./src/assets/projects/technika25.svg) *Note: Replace with actual screenshot*
+## Run locally
 
-## 🌟 Key Features
-
-- **Premium Aesthetic**: Deep dark theme (`#0A0A0F`) with glassmorphism cards, glowing borders, and gradient accents (`#7C5CFF` to `#A17CFF`).
-- **Immersive Animations**: Powered by GSAP and ScrollTrigger:
-  - Staggered 3D split-text character reveal on the hero section.
-  - Scroll-triggered fade up components (`<AnimatedSection />`).
-  - Animated number counters for statistics (`<StatsCounter />`).
-  - Continuous floating elements and scroll-linked parallax backgrounds.
-- **Fully Responsive**: Mobile-first TailwindCSS implementation that flawlessly scales up to the high-end desktop designs.
-- **Component Architecture**: Modular, reusable React components built for scalability.
-- **Dynamic Data**: Portfolio projects, developers, and services are separated into data files for easy content management.
-
-## 🚀 Tech Stack
-
-- **Framework**: [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
-- **Routing**: [React Router v7](https://reactrouter.com/)
-- **Styling**: [Tailwind CSS v3](https://tailwindcss.com/)
-- **Animation**: [GSAP](https://gsap.com/) (GreenSock Animation Platform) + ScrollTrigger
-- **Icons & Typography**: Google Material Symbols, Space Grotesk (Headings), Inter (Body)
-
-## 📁 Project Structure
-
-```
-src/
-├── assets/             # Static assets (images, SVGs)
-├── components/         # Reusable UI components
-│   ├── AnimatedSection.jsx  # GSAP ScrollTrigger wrapper
-│   ├── DeveloperCard.jsx    # Team profile cards
-│   ├── Footer.jsx           # Global footer
-│   ├── Navbar.jsx           # Glassmorphism sticky nav
-│   ├── ProjectCard.jsx      # Portfolio item card
-│   ├── SplitText.jsx        # Hero text animation
-│   └── StatsCounter.jsx     # Animated number counter
-├── data/               # Content data files
-│   ├── developers.js        # Team member profiles
-│   ├── projects.js          # Portfolio items (Technika, Prakrida)
-│   └── services.js          # Services, stats, and testimonials
-├── pages/              # Primary route components
-│   ├── About.jsx            # Mission, stats, and timeline
-│   ├── Contact.jsx          # Form and studio details
-│   ├── Developers.jsx       # The Team
-│   ├── Home.jsx             # Main landing page
-│   └── Work.jsx             # Dedicated portfolio grid
-├── App.jsx             # React Router setup & layout wrapper
-├── index.css           # Global custom styles (glass, glow, scrollbar)
-└── main.jsx            # React root injection
+```sh
+npm ci
+npm run dev
 ```
 
-## 🎨 Design System
+Run `npm run build` for a production build, then `npm run preview` to serve that build locally.
 
-The project implements a bespoke design system defined in the `tailwind.config.js` and `index.css`:
+## Update content
 
-- **Colors**:
-  - `background`: `#0A0A0F`
-  - `card`: `#12121A`
-  - `primary`: `#7C5CFF` (Gradient to `#A17CFF`)
-- **Effects**:
-  - `.glass-card`: Translucent background with backdrop blur.
-  - `.glow-hover`: Custom box-shadow transitions on hover.
-  - `.glow-border`: Excluded mask compositing for gradient borders.
-  - `.noise-bg` & `.grid-bg`: SVG data URI backgrounds for added texture.
+- Edit `src/data/projects.js` to add projects and source links. Homepage previews for Elyssia 3.0, Technika 27, and IEEE BITP were captured from local builds. The IVDC 2027 preview was captured from its live conference website.
+- Edit `src/components/ProjectPartners.jsx` to update homepage partner cards. The two featured testimonials use the existing copy in `src/data/services.js`. Add attributed quotes when the project partners provide them.
+- Edit `src/data/developers.js` to change team portraits, profiles, and links. The Contact form sends inquiries through FormSubmit to Ashutosh. If delivery fails, a prefilled draft to `connect@aayusharya.dev` is available.
+- Internal navigation stays in the current tab. External website and repository links open in a new tab. The footer lists all three team emails. The accessibility skip link moves focus within the current page. Email and phone links use the visitor’s registered apps.
 
-## 💻 Getting Started
+The charcoal-and-lime theme, responsive layouts, and reduced-motion styles live in `src/index.css`. Scroll reveals are handled by `src/components/AnimatedSection.jsx`.
 
-### Prerequisites
-- Node.js (v18+)
-- npm or yarn
-
-### Installation
-
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-2. Start the development server (runs on `http://localhost:5173`):
-   ```bash
-   npm run dev
-   ```
-
-3. Build for production:
-   ```bash
-   npm run build
-   ```
-
-4. Preview production build:
-   ```bash
-   npm run preview
-   ```
-
-## 🤝 Project Content
-
-The portfolio currently showcases:
-- **Technika 2k25**: Annual Technical Festival Platform (React, GSAP, Three.js).
-- **Technika 2k24**: Legacy Festival Platform (Next.js, Framer Motion).
-- **Prakrida 2k25**: Sports Festival Platform (React, Express, PostgreSQL).
-
-Developer Profiles:
-- Aayush Arya (Full Stack)
-- Ashutosh Kumar (UI/UX & Backend)
-- Krish Agarwal (Full Stack)
+Pages load in separate chunks. The shared layout keeps navigation and the footer visible while a page skeleton is on screen. Project and team images reserve their space and show a skeleton until they load. Page entrances, scroll reveals, loading animations, and hover movement respect reduced-motion preferences.

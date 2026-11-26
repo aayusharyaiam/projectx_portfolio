@@ -1,50 +1,24 @@
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-gsap.registerPlugin(ScrollTrigger)
-
-export default function AnimatedSection({ children, className = '', delay = 0, stagger = false }) {
+export default function AnimatedSection({ children, className = '' }) {
   const ref = useRef(null)
 
   useEffect(() => {
-    const el = ref.current
-    if (!el) return
+    const section = ref.current
+    if (!window.IntersectionObserver || !section.animate) return
 
-    const targets = stagger ? el.children : el
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      section.animate(
+        [{ opacity: 0.45, transform: 'translateY(16px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 500, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+      )
+    }, { threshold: 0.08 })
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
 
-    gsap.fromTo(
-      targets,
-      {
-        y: 60,
-        opacity: 0,
-      },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        delay,
-        ease: 'power3.out',
-        stagger: stagger ? 0.12 : 0,
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 85%',
-          end: 'bottom 20%',
-          toggleActions: 'play none none reverse',
-        },
-      }
-    )
-
-    return () => {
-      ScrollTrigger.getAll().forEach((t) => {
-        if (t.trigger === el) t.kill()
-      })
-    }
-  }, [delay, stagger])
-
-  return (
-    <div ref={ref} className={className}>
-      {children}
-    </div>
-  )
+  return <div className={className} ref={ref}>{children}</div>
 }

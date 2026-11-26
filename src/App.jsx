@@ -1,90 +1,89 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
-import Lenis from 'lenis'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { BrowserRouter, Link, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
+import { lazy, Suspense, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-import Home from './pages/Home'
-import Work from './pages/Work'
-import About from './pages/About'
-import Developers from './pages/Developers'
-import Contact from './pages/Contact'
+const Home = lazy(() => import('./pages/Home'))
+const Work = lazy(() => import('./pages/Work'))
+const About = lazy(() => import('./pages/About'))
+const Developers = lazy(() => import('./pages/Developers'))
+const Contact = lazy(() => import('./pages/Contact'))
 
-function ScrollToTop() {
+const titles = {
+  '/': 'Websites for events and institutions',
+  '/work': 'Selected work',
+  '/about': 'About the studio',
+  '/developers': 'The team',
+  '/contact': 'Contact',
+}
+
+function RouteEffects() {
   const { pathname } = useLocation()
+  const navigation = useNavigationType()
+
   useEffect(() => {
-    if (window.lenis) {
-      window.lenis.scrollTo(0, { immediate: true })
-    } else {
-      window.scrollTo(0, 0)
+    document.title = `EVENTRR • ${titles[pathname.replace(/\/$/, '') || '/'] || 'Page not found'}`
+    if (navigation !== 'POP') {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      document.getElementById('main-content')?.focus({ preventScroll: true })
     }
-  }, [pathname])
+  }, [pathname, navigation])
+
   return null
 }
 
-function PageWrapper({ children }) {
-  const location = useLocation()
+function NotFound() {
   return (
-    <div key={location.pathname} className="page-transition w-full h-full">
-      {children}
+    <section className="wrap page-intro not-found">
+      <p className="error-code" aria-hidden="true">404</p>
+      <h1>Page not found.</h1>
+      <p className="lede">The page may have moved or the address may be incorrect.</p>
+      <div className="actions">
+        <Link className="button primary" to="/">Back to home <span aria-hidden="true">↗</span></Link>
+        <Link className="button secondary" to="/work">Explore our work</Link>
+      </div>
+    </section>
+  )
+}
+
+function PageLoading() {
+  return (
+    <div className="wrap section route-loading" role="status">
+      <span className="loading-label"><span className="loading-spinner" aria-hidden="true" /> Loading page</span>
+      <div aria-hidden="true" className="route-skeleton">
+        <div className="skeleton skeleton-heading" />
+        <div className="skeleton skeleton-line" />
+        <div className="skeleton skeleton-panel" />
+      </div>
     </div>
   )
 }
 
-function App() {
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger)
-
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
-      direction: 'vertical',
-      gestureDirection: 'vertical',
-      smooth: true,
-      smoothTouch: false,
-      touchMultiplier: 2,
-    })
-
-    window.lenis = lenis
-
-    lenis.on('scroll', ScrollTrigger.update)
-
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000)
-    })
-
-    gsap.ticker.lagSmoothing(0)
-
-    return () => {
-      lenis.destroy()
-      window.lenis = null
-      gsap.ticker.remove((time) => {
-        lenis.raf(time * 1000)
-      })
-    }
-  }, [])
-
+function Layout() {
+  const { pathname } = useLocation()
   return (
-    <Router>
-      <ScrollToTop />
-      <div className="relative flex flex-col min-h-screen w-full overflow-x-hidden noise-bg">
-        <Navbar />
-        <div className="flex-1">
-          <PageWrapper>
+    <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Navbar key={`nav-${pathname}`} />
+      <main id="main-content" tabIndex={-1} key={pathname}>
+        <Suspense fallback={<PageLoading />}>
+          <div className="page-enter">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/work" element={<Work />} />
               <Route path="/about" element={<About />} />
               <Route path="/developers" element={<Developers />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
-          </PageWrapper>
-        </div>
-        <Footer />
-      </div>
-    </Router>
+          </div>
+        </Suspense>
+      </main>
+      <Footer />
+      <RouteEffects />
+    </>
   )
 }
 
-export default App
+export default function App() {
+  return <BrowserRouter><Layout /></BrowserRouter>
+}
