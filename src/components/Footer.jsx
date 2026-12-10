@@ -26,6 +26,7 @@ export default function Footer() {
           </nav>
           <div className="footer-contact">
             <h2>Have a project in mind?</h2>
+            <p><a href="mailto:eventrrs.org@gmail.com">eventrrs.org@gmail.com</a></p>
             <ul className="footer-emails">
               {developers.map(({ id, name, socials }) => (
                 <li key={id}><span>{name}</span><a href={socials.email}>{socials.email.replace(/^mailto:/, '')}</a></li>

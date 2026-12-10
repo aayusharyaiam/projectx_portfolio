@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import AnimatedSection from '../components/AnimatedSection'
 
-const email = 'connect@aayusharya.dev'
+const email = 'eventrrs.org@gmail.com'
 
 export default function Contact() {
   const [status, setStatus] = useState('idle')
@@ -18,7 +18,7 @@ export default function Contact() {
     setStatus('sending')
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/sharmashutosh02@gmail.com', {
+      const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email: sender, message, _subject: subject, _captcha: 'false' }),

@@ -22,4 +22,4 @@ Organisers handle attendee refunds according to the event’s terms and applicab
 
 ## 5. How to request help
 
-Start with the organiser for cancellations, rescheduling and ticket refund eligibility. For payment issues, email the Eventrr team at [connect@aayusharya.dev](mailto:connect@aayusharya.dev) with the event name, booking reference and payment reference if available. Keep your PIN, password and full card details private.
+Start with the organiser for cancellations, rescheduling and ticket refund eligibility. For payment issues, email the Eventrr team at [eventrrs.org@gmail.com](mailto:eventrrs.org@gmail.com) with the event name, booking reference and payment reference if available. Keep your PIN, password and full card details private.

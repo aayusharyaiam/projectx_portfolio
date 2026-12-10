@@ -14,7 +14,7 @@ export const developers = [
       website: 'https://www.aayusharya.tech/',
       linkedin: 'https://www.linkedin.com/in/aayusharyaiam/',
       instagram: 'https://www.instagram.com/aayusharya_i_am/',
-      email: 'mailto:connect@aayusharya.dev'
+      email: 'mailto:connect@aayusharya.tech'
     },
     color: '#7C5CFF',
   },

@@ -53,7 +53,7 @@ Eventrr is not intended for anyone under 18 to use without a parent or guardian'
 
 ## 8. Privacy contact and grievances
 
-For privacy questions, requests or complaints, email the Eventrr team through Ashutosh Kumar at [sharmashutosh02@gmail.com](mailto:sharmashutosh02@gmail.com). You can also reach Aayush Arya at [connect@aayusharya.dev](mailto:connect@aayusharya.dev).
+For privacy questions, requests or complaints, email the Eventrr team at [eventrrs.org@gmail.com](mailto:eventrrs.org@gmail.com). You can also reach Aayush Arya at [connect@aayusharya.tech](mailto:connect@aayusharya.tech).
 
 ## 9. Changes
 

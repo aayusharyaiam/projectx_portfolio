@@ -61,4 +61,4 @@ These Terms are governed by the laws of India.
 
 ## 13. Contact
 
-For platform support or questions about these Terms, email [connect@aayusharya.dev](mailto:connect@aayusharya.dev).
+For platform support or questions about these Terms, email [eventrrs.org@gmail.com](mailto:eventrrs.org@gmail.com).
