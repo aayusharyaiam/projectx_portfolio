@@ -8,7 +8,8 @@ export default function About() {
       <AnimatedSection className="page-intro">
         <p className="eyebrow">About EVENTRR</p>
         <h1>Design and engineering, <em>under one roof.</em></h1>
-        <p className="lede">We’re an independent team building websites and software for events, institutions, and the communities around them.</p>
+        <p className="lede">We design and develop websites for festivals, conferences, and institutions. We’re also building Eventrr Ticketing, a platform for college event bookings, payments, QR tickets, and gate check-in.</p>
+        <a className="text-link" href="/#eventrr-ticketing">Explore Eventrr Ticketing <span aria-hidden="true">↗</span></a>
       </AnimatedSection>
       <section className="section">
         <h2>What we do</h2>

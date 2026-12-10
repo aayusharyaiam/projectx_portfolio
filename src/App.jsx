@@ -2,18 +2,21 @@ import { BrowserRouter, Link, Route, Routes, useLocation, useNavigationType } fr
 import { lazy, Suspense, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import { legalPages } from './legal/pages'
 const Home = lazy(() => import('./pages/Home'))
 const Work = lazy(() => import('./pages/Work'))
 const About = lazy(() => import('./pages/About'))
 const Developers = lazy(() => import('./pages/Developers'))
 const Contact = lazy(() => import('./pages/Contact'))
+const Legal = lazy(() => import('./pages/Legal'))
 
 const titles = {
-  '/': 'Websites for events and institutions',
+  '/': 'Event websites and college ticketing',
   '/work': 'Selected work',
   '/about': 'About the studio',
   '/developers': 'The team',
   '/contact': 'Contact',
+  ...Object.fromEntries(legalPages.map(({ path, title }) => [path, title])),
 }
 
 function RouteEffects() {
@@ -73,6 +76,7 @@ function Layout() {
               <Route path="/about" element={<About />} />
               <Route path="/developers" element={<Developers />} />
               <Route path="/contact" element={<Contact />} />
+              {legalPages.map(({ path, file }) => <Route key={path} path={path} element={<Legal file={file} />} />)}
               <Route path="*" element={<NotFound />} />
             </Routes>
           </div>

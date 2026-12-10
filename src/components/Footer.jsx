@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { developers } from '../data/developers'
 import { Wordmark } from './Navbar'
+import { legalPages } from '../legal/pages'
 
 const footerLinks = [
   ['/work', 'Selected work'],
@@ -33,7 +34,12 @@ export default function Footer() {
             <p>Based in India · Working remotely</p>
           </div>
         </div>
-        <div className="footer-bottom"><small>© {new Date().getFullYear()} EVENTRR</small></div>
+        <div className="footer-bottom">
+          <small>© {new Date().getFullYear()} EVENTRR</small>
+          <nav className="footer-legal" aria-label="Legal">
+            {legalPages.map(({ path, title }) => <Link key={path} to={path}>{title}</Link>)}
+          </nav>
+        </div>
       </div>
     </footer>
   )

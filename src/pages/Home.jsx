@@ -4,6 +4,12 @@ import ProjectCard, { ProjectImage } from '../components/ProjectCard'
 import ProjectPartners from '../components/ProjectPartners'
 import { projects } from '../data/projects'
 
+const productFeatures = [
+  ['College workspaces', 'Create events, set capacity and ticket prices, give staff access by role, and track bookings and sales in one dashboard.'],
+  ['Payments and tickets', 'Connect an event registration site to Eventrr to collect payments and issue one QR ticket per paid seat.'],
+  ['Gate check-in', 'Give volunteers scanner access to verify paid tickets and catch repeat scans at each checkpoint.'],
+]
+
 export default function Home() {
   const featured = projects[0]
 
@@ -14,10 +20,10 @@ export default function Home() {
           <div className="hero-copy">
             <p className="eyebrow"><span className="status-dot" /> Independent digital studio</p>
             <h1>We build the web for <em>what’s next.</em></h1>
-            <p className="lede">EVENTRR designs and develops websites for festivals, institutions, and student communities.</p>
+            <p className="lede">EVENTRR builds websites for festivals, institutions, and student communities. We’re also building ticketing tools for college events.</p>
             <div className="actions">
               <Link className="button primary" to="/work">Explore our work <span aria-hidden="true">↗</span></Link>
-              <Link className="button secondary" to="/contact">Start a project</Link>
+              <a className="button secondary" href="#eventrr-ticketing">Explore Eventrr Ticketing</a>
             </div>
           </div>
           <AnimatedSection className="hero-preview">
@@ -35,6 +41,22 @@ export default function Home() {
           <Link className="text-link" to="/work">All projects <span aria-hidden="true">↗</span></Link>
         </AnimatedSection>
         <div className="project-grid featured-projects">{projects.slice(0, 4).map((project) => <ProjectCard key={project.id} project={project} />)}</div>
+      </section>
+      <section id="eventrr-ticketing" className="wrap section product-section" aria-labelledby="product-heading">
+        <AnimatedSection>
+          <h2 id="product-heading">Eventrr Ticketing</h2>
+          <p className="lede">We’re building a ticketing platform for college festivals and conferences, from registration on your event site to check-in at the gate.</p>
+          <div className="info-grid">
+            {productFeatures.map(([title, description]) => (
+              <article className="panel" key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+          <p className="product-roadmap">We’re exploring hosted registration and WhatsApp ticket delivery so organisers can run more of the event from one workspace.</p>
+          <Link className="text-link" to="/contact">Talk to us about Eventrr <span aria-hidden="true">↗</span></Link>
+        </AnimatedSection>
       </section>
       <ProjectPartners />
       <section className="wrap section" aria-labelledby="contact-heading">
