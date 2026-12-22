@@ -290,3 +290,30 @@ textarea { resize: vertical; }
 .legal-table { overflow-x: auto; margin-top: 1rem; }
 .legal-table th, .legal-table td { padding: .65rem; border: 1px solid var(--line); text-align: start; vertical-align: top; }
 .legal-table th { background: var(--panel); }
+
+.product-showcase { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: 2rem; }
+.product-shot img { width: 100%; height: auto; border: 1px solid #49543a; border-radius: var(--radius); }
+.product-shot figcaption { display: block; padding: .75rem 0 0; }
+.product-points { display: grid; gap: 1.5rem; margin: 0; }
+.product-points dt { font-size: 1.3rem; font-weight: 700; letter-spacing: -.03em; }
+.product-points dd { margin: .35rem 0 0; color: var(--muted); }
+.form-trap { position: absolute; left: -999rem; }
+
+/* The closing wordmark matches the one on Eventrr Ticketing. */
+.site-footer { container-type: inline-size; overflow: clip; }
+.footer-wordmark { display: block; overflow: clip; height: .69em; font-size: 31.2cqi; }
+.footer-wordmark span {
+  display: block;
+  width: max-content;
+  margin-inline-start: -.031em;
+  font-weight: 700;
+  line-height: .86;
+  letter-spacing: -.045em;
+  color: color-mix(in srgb, var(--muted) 32%, var(--canvas));
+  mask-image: linear-gradient(to bottom, #000 20%, transparent 85%);
+}
+.footer-wordmark:focus-visible { outline-offset: -4px; }
+
+@media (max-width: 800px) {
+  .product-showcase { grid-template-columns: 1fr; }
+}

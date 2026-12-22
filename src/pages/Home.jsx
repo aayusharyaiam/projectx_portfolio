@@ -3,6 +3,7 @@ import AnimatedSection from '../components/AnimatedSection'
 import ProjectCard, { ProjectImage } from '../components/ProjectCard'
 import ProjectPartners from '../components/ProjectPartners'
 import { projects } from '../data/projects'
+import dashboardImg from '../assets/eventrr-dashboard.webp'
 
 const productFeatures = [
   ['College workspaces', 'Create events, set capacity and ticket prices, give staff access by role, and track bookings and sales in one dashboard.'],
@@ -46,13 +47,16 @@ export default function Home() {
         <AnimatedSection>
           <h2 id="product-heading">Eventrr Ticketing</h2>
           <p className="lede">We’re building a ticketing platform for college festivals and conferences, from registration on your event site to check-in at the gate.</p>
-          <div className="info-grid">
-            {productFeatures.map(([title, description]) => (
-              <article className="panel" key={title}>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
+          <div className="product-showcase">
+            <figure className="product-shot">
+              <img src={dashboardImg} alt="Eventrr sales dashboard with ticket totals and sales by event" width="1440" height="900" loading="lazy" decoding="async" />
+              <figcaption>The Eventrr dashboard, shown with sample data.</figcaption>
+            </figure>
+            <dl className="product-points">
+              {productFeatures.map(([title, description]) => (
+                <div key={title}><dt>{title}</dt><dd>{description}</dd></div>
+              ))}
+            </dl>
           </div>
           <p className="product-roadmap">We’re exploring hosted registration and WhatsApp ticket delivery so organisers can run more of the event from one workspace.</p>
           <Link className="text-link" to="/contact">Talk to us about Eventrr <span aria-hidden="true">↗</span></Link>

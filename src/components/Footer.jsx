@@ -42,6 +42,7 @@ export default function Footer() {
           </nav>
         </div>
       </div>
+      <Link className="footer-wordmark" to="/" aria-label="EVENTRR home"><span aria-hidden="true">eventrr</span></Link>
     </footer>
   )
 }

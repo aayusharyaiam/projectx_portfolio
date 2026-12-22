@@ -12,17 +12,17 @@ export const services = [
   {
     icon: 'database',
     title: 'Infrastructure',
-    description: 'Cloud-native architecture and DevOps pipelines designed for 100% reliability and speed.',
+    description: 'Cloud-native architecture and DevOps pipelines set up for reliable, repeatable releases.',
   },
   {
     icon: 'bolt',
     title: 'Performance Optimization',
-    description: 'Auditing and optimizing core vitals and backend response times to the millisecond.',
+    description: 'Auditing and optimizing core vitals and backend response times to make pages load faster.',
   },
   {
     icon: 'security',
-    title: 'Security Audits',
-    description: 'Comprehensive penetration testing and smart contract audits for high-stakes environments.',
+    title: 'Security Reviews',
+    description: 'Reviewing sign-in, permissions, security headers, and dependencies before launch.',
   },
   {
     icon: 'hub',

@@ -2,6 +2,7 @@ import { BrowserRouter, Link, Route, Routes, useLocation, useNavigationType } fr
 import { lazy, Suspense, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import ErrorBoundary from './components/ErrorBoundary'
 import { legalPages } from './legal/pages'
 const Home = lazy(() => import('./pages/Home'))
 const Work = lazy(() => import('./pages/Work'))
@@ -35,6 +36,13 @@ function RouteEffects() {
 }
 
 function NotFound() {
+  // Every path is served the app, so tell crawlers this one is not a real page.
+  useEffect(() => {
+    const robots = Object.assign(document.createElement('meta'), { name: 'robots', content: 'noindex' })
+    document.head.append(robots)
+    return () => robots.remove()
+  }, [])
+
   return (
     <section className="wrap page-intro not-found">
       <p className="error-code" aria-hidden="true">404</p>
@@ -68,6 +76,7 @@ function Layout() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar key={`nav-${pathname}`} />
       <main id="main-content" tabIndex={-1} key={pathname}>
+        <ErrorBoundary>
         <Suspense fallback={<PageLoading />}>
           <div className="page-enter">
             <Routes>
@@ -81,6 +90,7 @@ function Layout() {
             </Routes>
           </div>
         </Suspense>
+        </ErrorBoundary>
       </main>
       <Footer />
       <RouteEffects />

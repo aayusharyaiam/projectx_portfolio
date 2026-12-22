@@ -11,7 +11,9 @@ export default function Contact() {
     event.preventDefault()
     if (status === 'sending') return
     const form = event.currentTarget
-    const { name, email: sender, message } = Object.fromEntries(new FormData(form))
+    const { name, email: sender, message, website } = Object.fromEntries(new FormData(form))
+    // Only bots fill the hidden field. Look successful, and send nothing.
+    if (website) return setStatus('sent')
     const subject = 'EVENTRR project inquiry'
     const body = `${message}\n\nFrom ${name} (${sender})`
     setDraft(`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`)
@@ -42,10 +44,11 @@ export default function Contact() {
         <AnimatedSection className="panel">
           <form onSubmit={sendMessage}>
             <div className="form-row">
-              <label>Your name<input name="name" autoComplete="name" required /></label>
-              <label>Email address<input name="email" type="email" autoComplete="email" required /></label>
+              <label>Your name<input name="name" autoComplete="name" maxLength={120} required /></label>
+              <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} spellCheck={false} required /></label>
             </div>
-            <label>About your project<textarea name="message" rows="6" required /></label>
+            <label>About your project<textarea name="message" rows="6" maxLength={4000} required /></label>
+            <div className="form-trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
             <button className="button primary" type="submit" disabled={status === 'sending'}>
               {status === 'sending' ? 'Sending…' : 'Send message'}
             </button>
