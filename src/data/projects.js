@@ -21,6 +21,7 @@ export const projects = [
     tags: ['Next.js', 'React', 'TypeScript'],
     category: 'Festival Website',
     year: '2026',
+    link: 'https://aiims-kalyani.vercel.app/',
     frontendRepo: 'https://github.com/aayusharyaiam/AIIMS-Kalyani',
   },
   {
@@ -31,6 +32,8 @@ export const projects = [
     image: technika27Img,
     tags: ['Next.js', 'Three.js', 'GSAP', 'Supabase'],
     category: 'Web Platform',
+    year: '2027',
+    link: 'https://technika-27.vercel.app/',
     frontendRepo: 'https://github.com/aayusharyaiam/Technika-27',
   },
   {
@@ -41,6 +44,7 @@ export const projects = [
     image: ieeeImg,
     tags: ['React', 'Vite', 'Tailwind CSS', 'GSAP'],
     category: 'Web Platform',
+    link: 'https://www.ieeebitp.in/',
     frontendRepo: 'https://github.com/aayusharyaiam/IEEE-web',
   },
   {
@@ -172,7 +176,7 @@ export const projects = [
     tags: ['Next.js', 'PostgreSQL', 'TailwindCSS', 'GraphQL', 'AWS'],
     category: 'Conference Platform',
     year: '2025',
-    link: 'https://impact2025.bitmesra.ac.in/',
+    link: null,
     color: '#10B981',
     stats: {
       attendees: '2,100+',

@@ -1,10 +1,4 @@
 import AnimatedSection from './AnimatedSection'
-import { testimonials } from '../data/services'
-
-const featuredTestimonials = [
-  { ...testimonials[0], project: 'Technika 2k25', role: 'General Secretary, Technika' },
-  { ...testimonials[1], project: 'IMPACT 2025', name: 'Prof. Dr. Gyanendra Tiwari' },
-]
 
 const projectPartners = [
   { project: 'Elyssia 3.0', name: 'AIIMS Kalyani team', role: 'Festival organizers' },
@@ -20,17 +14,6 @@ export default function ProjectPartners() {
           <h2 id="partners-heading">The people behind the projects</h2>
           <p className="lede">From campus festivals to academic conferences, meet the teams who brought these projects to us.</p>
         </AnimatedSection>
-        <div className="testimonial-grid">
-          {featuredTestimonials.map(({ project, name, role, quote }) => (
-            <AnimatedSection key={project} className="partner-card">
-              <figure>
-                <p className="eyebrow">{project}</p>
-                <blockquote>{quote}</blockquote>
-                <figcaption><strong>{name}</strong><span>{role}</span></figcaption>
-              </figure>
-            </AnimatedSection>
-          ))}
-        </div>
         <ul className="partner-list" aria-label="More project partners">
           {projectPartners.map(({ project, name, role }) => (
             <li key={project}>

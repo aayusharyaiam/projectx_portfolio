@@ -19,7 +19,7 @@ export default function Work() {
         {categories.map((name) => <button key={name} type="button" aria-pressed={category === name} onClick={() => setCategory(name)}>{name}</button>)}
       </div>
       <p className="result-count" role="status">{visibleProjects.length} {visibleProjects.length === 1 ? 'project' : 'projects'}</p>
-      <div className="project-grid">{visibleProjects.map((project) => <ProjectCard key={project.id} project={project} showStats />)}</div>
+      <div className="project-grid">{visibleProjects.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
     </section>
   )
 }
