@@ -11,7 +11,9 @@ const links = [
 export function Wordmark() {
   return (
     <Link to="/" className="wordmark" aria-label="EVENTRR home">
-      <span className="brand-mark" aria-hidden="true" />
+      <svg className="brand-mark" viewBox="8 14 48 36" aria-hidden="true">
+        <path d="M8 14h32v36H8V38a6 6 0 0 0 0-12zM44 14h12v12a6 6 0 0 0 0 12v12H44z" />
+      </svg>
       EVENTRR
     </Link>
   )

@@ -47,7 +47,7 @@ p { color: var(--muted); }
 .site-header { position: sticky; top: 0; z-index: 5; background: #101210f2; backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 4.85rem; gap: 1.5rem; }
 .wordmark { display: inline-flex; align-items: center; gap: .65rem; font-size: 1.5rem; line-height: 1; font-weight: 700; letter-spacing: -.065em; }
-.brand-mark { width: 1.45rem; aspect-ratio: 1; background: var(--accent); clip-path: polygon(0 0,100% 0,100% 26%,28% 26%,28% 42%,79% 42%,79% 66%,28% 66%,28% 76%,100% 76%,100% 100%,0 100%); transform: skewX(-9deg); }
+.brand-mark { width: 1.75rem; height: auto; flex-shrink: 0; fill: var(--accent); }
 .navigation, .site-footer nav { display: flex; gap: clamp(.8rem, 3vw, 2rem); align-items: center; }
 .navigation a, .site-footer nav a { color: var(--muted); font-size: .92rem; font-weight: 600; padding-block: .65rem; }
 .navigation a:hover, .navigation a[aria-current], .site-footer a:hover { color: var(--accent); }
